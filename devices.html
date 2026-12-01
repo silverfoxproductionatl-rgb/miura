@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device preview — Miura America</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#e8e8ed;font:15px/1.4 -apple-system,Inter,sans-serif;color:#1d1d1f;height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
+.bar button{border:0;background:#f5f5f7;border-radius:980px;padding:0 16px;min-height:40px;font:inherit;cursor:pointer}.bar button[aria-pressed=true]{background:#1d1d1f;color:#fff}
+.bar a{margin-left:8px;color:#0a5ea8}.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:20px;overflow:hidden}
+.dev{background:#fff;border-radius:28px;box-shadow:0 0 0 10px #1d1d1f,0 30px 60px rgba(0,0,0,.25);overflow:hidden;transform-origin:top center}
+iframe{border:0;display:block;width:100%;height:100%}</style></head><body>
+<div class="bar"><button data-w="1440" data-h="900">Desktop 1440</button><button data-w="820" data-h="1180">Tablet 820</button><button data-w="390" data-h="844" aria-pressed="true">Phone 390</button><a href="index.html">Open full site</a></div>
+<div class="stage"><div class="dev"><iframe src="index.html" title="Site preview"></iframe></div></div>
+<script>{const d=document.querySelector('.dev'),st=document.querySelector('.stage');let w=390,h=844;
+const fit=()=>{const s=Math.min(1,(st.clientWidth-40)/w,(st.clientHeight-40)/h);d.style.width=w+'px';d.style.height=h+'px';d.style.transform='scale('+s+')';d.style.marginBottom=(h*s-h)+'px'};
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));w=+b.dataset.w;h=+b.dataset.h;d.style.borderRadius=w>1000?'12px':'28px';fit()});
+new ResizeObserver(fit).observe(st);fit();}</script></body></html>
